@@ -1,3 +1,4 @@
+import { TipoClimaObra } from "@/generated/prisma/enums";
 import type { Decimal } from "@prisma/client/runtime/client.d.mts";
 
 export type statusObra = "Planejando" | "Andamento" | "Pausada" | "Atrasada" | "Cancelada";
@@ -276,4 +277,19 @@ export interface TypeDadosMaterial {
         comprovante: string | null;
         tipo: TipoLancamento;
     }[];
+}
+
+export interface DiarioType {
+    dataRegistro: Date;
+    clima: TipoClimaObra;
+    climaDescricap: string | null;
+    numeroFuncionario: number;
+    descricao: string
+    fotoDiario: FotoDiarioObraDB[]
+    // obraId: string
+}
+
+export type FotoDiarioObraDB = {
+    url: string;
+    nomeArquivo: string | null
 }
